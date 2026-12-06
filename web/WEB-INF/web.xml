@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+version="6.0">
+<welcome-file-list>
+<welcome-file>login.jsp</welcome-file>
+</welcome-file-list>
+
+<servlet>
+<servlet-name>FiguraServlet</servlet-name>
+<servlet-class>prova_2.FiguraServlet</servlet-class>
+</servlet>
+<servlet-mapping>
+<servlet-name>FiguraServlet</servlet-name>
+<url-pattern>/figuras/*</url-pattern>
+
+</servlet-mapping>
+
+<!-- BLOCO PARA PROFESSOR SALVAR COM IMAGEM -->
+<servlet>
+<servlet-name>professorJsp</servlet-name>
+<jsp-file>/professor.jsp</jsp-file>
+<multipart-config>
+<max-file-size>10485760</max-file-size>
+<max-request-size>52428800</max-request-size>
+<file-size-threshold>0</file-size-threshold>
+</multipart-config>
+</servlet>
+<servlet-mapping>
+<servlet-name>professorJsp</servlet-name>
+<url-pattern>/professor.jsp</url-pattern>
+</servlet-mapping>
+
+<!-- BLOCO PARA EDITAR PROVA COM IMAGEM -->
+
+<servlet>
+<servlet-name>editarProvaJsp</servlet-name>
+<jsp-file>/editarProva.jsp</jsp-file>
+<multipart-config>
+<max-file-size>10485760</max-file-size>
+<max-request-size>52428800</max-request-size>
+<file-size-threshold>0</file-size-threshold>
+</multipart-config>
+</servlet>
+<servlet-mapping>
+<servlet-name>editarProvaJsp</servlet-name>
+<url-pattern>/editarProva.jsp</url-pattern>
+</servlet-mapping>
+
+</web-app>
